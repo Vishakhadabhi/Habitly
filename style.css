@@ -1,0 +1,520 @@
+
+/* =================================
+   1. CSS VARIABLES
+================================= */
+
+:root {
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --background: #F8FAFC;
+    --white: #FFFFFF;
+    --text: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(11, 31, 58, 0.06);
+}
+
+/* =================================
+   2. GENERAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--navy);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =================================
+   3. HEADER
+================================= */
+
+.header {
+    background: var(--navy);
+    color: var(--white);
+    padding: var(--space-2) var(--space-3);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.header-date {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+/* =================================
+   4. MAIN CONTAINER
+================================= */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px var(--space-3);
+}
+
+/* =================================
+   5. WELCOME SECTION
+================================= */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: 48px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: var(--space-1);
+}
+
+.welcome h1 {
+    max-width: 650px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.welcome h1 span {
+    color: var(--teal);
+}
+
+.welcome-description {
+    color: var(--muted);
+    margin-top: var(--space-2);
+    font-size: 15px;
+}
+
+.welcome-emoji {
+    font-size: 65px;
+    background: #CCFBF1;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+/* =================================
+   6. STATISTICS CARDS
+================================= */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin-bottom: 56px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(11, 31, 58, 0.1);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.green {
+    background: #CCFBF1;
+    color: #0F766E;
+}
+
+.orange {
+    background: #FFEDD5;
+}
+
+.blue {
+    background: #DBEAFE;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    line-height: 1.4;
+}
+
+.stat-card h2 span {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-note {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =================================
+   7. HABITS SECTION
+================================= */
+
+.habits-section {
+    margin-bottom: 48px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.habit-count {
+    background: #CCFBF1;
+    color: #0F766E;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =================================
+   8. HABIT CARDS
+================================= */
+
+.habits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-3);
+}
+
+.habit-card {
+    background: var(--white);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.habit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 28px rgba(11, 31, 58, 0.1);
+    border-color: var(--teal);
+}
+
+.habit-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+}
+
+.habit-icon {
+    width: 55px;
+    height: 55px;
+    background: #F1F5F9;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+
+.streak {
+    background: #FFF7ED;
+    color: #EA580C;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.habit-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.habit-description {
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.habit-bottom {
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.habit-category {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.complete-btn {
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.complete-btn:hover {
+    background: #0F9488;
+    transform: scale(1.04);
+}
+
+.complete-btn span {
+    margin-left: 4px;
+}
+
+/* =================================
+   9. MOTIVATION SECTION
+================================= */
+
+.motivation {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: #CCFBF1;
+    border: 1px solid #99F6E4;
+    border-radius: var(--radius);
+    padding: var(--space-3);
+}
+
+.motivation-icon {
+    font-size: 32px;
+}
+
+.motivation h3 {
+    font-size: 16px;
+    color: #134E4A;
+}
+
+.motivation p {
+    font-size: 13px;
+    color: #0F766E;
+    margin-top: 4px;
+}
+
+/* =================================
+   10. FOOTER
+================================= */
+
+.footer {
+    background: var(--navy);
+    color: #CBD5E1;
+    text-align: center;
+    padding: var(--space-3);
+    font-size: 13px;
+}
+
+.footer span {
+    color: #F87171;
+}
+
+.footer a {
+    color: var(--teal);
+    font-weight: 600;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   11. TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: var(--space-4) var(--space-2);
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-2);
+    }
+
+    .stat-card:last-child {
+        grid-column: span 2;
+    }
+
+    .welcome-emoji {
+        width: 85px;
+        height: 85px;
+        font-size: 45px;
+    }
+
+    .habits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =================================
+   12. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding: var(--space-2);
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-date {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: var(--space-4) var(--space-2);
+    }
+
+    .welcome {
+        align-items: flex-start;
+        margin-bottom: var(--space-4);
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .welcome-emoji {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+        margin-bottom: var(--space-5);
+    }
+
+    .stat-card:last-child {
+        grid-column: auto;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .section-description {
+        font-size: 12px;
+    }
+
+    .habits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .habit-card {
+        padding: var(--space-3);
+    }
+
+    .motivation {
+        padding: var(--space-2);
+    }
+
+    .motivation h3 {
+        font-size: 14px;
+    }
+
+    .motivation p {
+        font-size: 12px;
+    }
+
+    .footer {
+        font-size: 11px;
+    }
+}
